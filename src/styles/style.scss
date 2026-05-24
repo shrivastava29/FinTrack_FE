@@ -1,0 +1,286 @@
+@use "tailwindcss";
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  width: 100%;
+}
+.tab-btn{
+    font-size: 14px;
+    font-weight: 700;
+    // background-color: #1a1a1a;
+    padding : 0.68em 1em;
+   &.nav-item-dark{
+    background-color: #1a1a1a;
+   }  
+   &.nav-item-light{
+    background-color: #f9f9f9;
+   }
+}
+
+.subtab-btn{
+    font-size: 14px;
+    transition: background 150ms ease, color 150ms ease;
+    // background-color: #1a1a1a;
+    &.nav-item-dark{
+    background-color: #1a1a1a;
+   }  
+}
+.subtab-btn-active {
+  background-color: rgba(139, 92, 246, 0.15); /* violet-500 at 15% */
+  color: rgb(196, 181, 253); /* violet-300 */
+  font-weight: 500;
+  border-left: 2px solid rgba(139, 92, 246, 0.6);
+  &.nav-item-light {
+    background: rgba(139, 92, 246, 0.15);
+    color: #4c1d95;
+    border-left: 2px solid rgba(139, 92, 246, 0.5);
+  }
+}
+.subtab-btn-inactive {
+  color: rgb(100, 116, 139); 
+  &:hover {
+    background: rgba(139, 92, 246, 0.08);
+    color:rgb(203, 213, 225);
+  }
+   &.nav-item-light {
+    color: #64748b;
+    &:hover {
+      background: rgba(139, 92, 246, 0.1);
+      color: #1e1b4b;
+    }
+  }
+}
+.subtab-btn-inactive {
+  color: rgb(100, 116, 139); /* slate-500 */
+  transition:  150ms ease, color 150ms ease;
+}
+
+.subtab-btn-inactive:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: rgb(203, 213, 225); /* slate-300 */
+}
+
+button:focus, button:focus-visible {
+    outline: 0px auto;
+}
+.nav-bar{
+ max-height: fit-content;
+}
+.slidebar-btn {
+  background: none;
+  // color: white !important;
+  font-size: 14px;
+  border: none !important;
+  padding: 0.1em 0.7em;
+  cursor: pointer;
+   &:focus,
+  &:focus-visible,
+  &:active {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+  &.shadow-md{
+    --tw-shadow:none !important;
+    box-shadow:none !important;
+  }
+
+}
+button:focus,
+button:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.nav-item-active {
+  background-color: rgba(139, 92, 246, 0.2); /* violet-500 at 20% */
+  color: rgb(196, 181, 253); /* violet-300 */
+  font-weight: 500;
+}
+
+.nav-item-inactive {
+  color: rgb(148, 163, 184); /* slate-400 */
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.nav-item-inactive:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: rgb(226, 232, 240); /* slate-200 */
+}
+
+.nav-scroll::-webkit-scrollbar {
+  width: 3px;
+}
+
+.nav-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.nav-scroll::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 999px;
+}
+
+.nav-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.6);
+}
+
+/* Firefox */
+.nav-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.3) transparent;
+}
+
+.nav-item-inactive {
+  color: #94a3b8;
+  
+  &:hover {
+    background: rgba(139, 92, 246, 0.08);
+    color: #e2e8f0;
+  }
+ &.nav-item-light {
+    color: #64748b;
+    &:hover {
+      background: rgba(139, 92, 246, 0.1);
+      color: #1e1b4b;
+    }
+  }
+}
+
+.nav-item-active {
+  background: rgba(139, 92, 246, 0.2);
+  color: #ffffff;
+  border: 1px solid rgba(139, 92, 246, 0.3);
+   &.nav-item-light {
+    background: rgba(139, 92, 246, 0.15);
+    color: #4c1d95;
+    border: 1px solid rgba(139, 92, 246, 0.4);
+  }
+}
+
+
+.theme-toggle-btn {
+  padding: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid;
+  transition: all 0.2s ease;
+
+  &.dark {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #facc15;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  }
+
+  &.light {
+    background: #ffffff;
+    border-color: #e5e7eb;
+    color: #475569;
+
+    &:hover {
+      background: #f9fafb;
+    }
+  }
+}
+
+/* styles.css (or your CSS file) */
+
+.btn-get-data {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-top: 0.4375rem; /* 7px ≈ 0.4375rem */
+  padding-bottom: 0.4375rem;
+  border-radius: 9999px;
+  font-size: 0.6875rem; /* 11px ≈ 0.6875rem */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  transition: all 0.2s ease;
+  border: none;
+  outline: none;
+  cursor: not-allowed;
+}
+
+/* Enabled state */
+.btn-get-data-enabled {
+  background-color: #7c3aed; /* violet-600 */
+  color: #d1d5db; /* gray-300 */
+  cursor: pointer;
+  box-shadow: 0 4px 6px -1px rgba(124, 60, 173, 0.1), 0 2px 4px -1px rgba(124, 60, 173, 0.06);
+}
+
+.btn-get-data-enabled:hover {
+  background-color: #7c3aedcc; /* hover: violet-500 approx */
+  box-shadow: 0 10px 15px -3px rgba(124, 60, 173, 0.3);
+}
+
+.btn-get-data-enabled:active {
+  transform: scale(0.95);
+}
+
+/* Dark mode, disabled */
+.btn-get-data-dark-disabled {
+  background-color: #4c1d954d; /* violet-900/30 */
+  color: #7e22ce; /* violet-700 */
+}
+
+/* Light mode, disabled */
+.btn-get-data-light-disabled {
+  background-color: #ede9fe; /* violet-200 */
+  color: #a78bfa; /* violet-400 */
+  border: 1px solid #ddd6fe; /* border-violet-300 */
+}
+
+.tab-button {
+  padding: 0.5rem 1.5rem; /* py-2 px-6 */
+  font-size: 0.78125rem;  /* 12.5px ≈ 0.78125rem */
+  font-weight: 600;
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+  border-bottom: 2px solid;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Active tab (dark mode) */
+.tab-button-active-dark {
+  border-color: #8b5cf6;           /* border-violet-500 */
+  color: #cbd5e1;                  /* text-violet-300 */
+  background-color: #8b5cf61a;     /* bg-violet-500/10 */
+}
+
+/* Active tab (light mode) */
+.tab-button-active-light {
+  border-color: #8b5cf6;           /* border-violet-500 */
+  color: #7c3aed;                  /* text-violet-600 */
+  background-color: #faf5ff;       /* bg-violet-50 */
+}
+
+/* Inactive tab (dark mode) */
+.tab-button-inactive-dark {
+  border-color: transparent;
+  color: #64748b; 
+   background-color: #8b5cf60d;                  /* text-slate-500 */
+}
+
+.tab-button-inactive-dark:hover {
+  color: #a78bfa;                  /* hover:text-violet-400 */
+  background-color: #8a5cf644;     /* hover:bg-violet-500/5 */
+}
+
+/* Inactive tab (light mode) */
+.tab-button-inactive-light {
+  border-color: transparent;
+  color: #94a3b8;                  /* text-slate-400 */
+}
+
+.tab-button-inactive-light:hover {
+  color: #8b5cf6;                  /* hover:text-violet-500 */
+  background-color: #d6c6fd99;     /* hover:bg-violet-50/60 */
+}
