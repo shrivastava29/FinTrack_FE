@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import {
   PiggyBank, Plus, Trash2, X, Pencil,
   ChevronDown, ChevronUp, IndianRupee, LayoutGrid, Table,
-  Info, TrendingUp, Target, Wallet,
+  Info, TrendingUp, Target, Wallet, AlertTriangle
 } from "lucide-react";
 import axios from "axios";
 import dayjs from "dayjs";
@@ -26,6 +26,11 @@ const SavingTracker = ({ isDark }) => {
   const [contributions, setContributions] = useState({});
   const [availableSavings, setAvailableSavings] = useState(0);
   const [showHowItWorks, setShowHowItWorks] = useState(false);
+  const [savingsInfo, setSavingsInfo] = useState({
+    availableSavings: 0,
+    isOverspent: false,
+    deficit: 0
+  });
 
   const [goalForm, setGoalForm] = useState({ goal_name: "", target_amount: "", deadline: "" });
   const [contribForm, setContribForm] = useState({
@@ -44,6 +49,7 @@ const SavingTracker = ({ isDark }) => {
   const fetchAvailableSavings = async () => {
     try {
       const res = await axios.get(`${API}/available/${userId}`, { headers });
+      setSavingsInfo(res.data);
       setAvailableSavings(res.data.availableSavings);
     } catch (err) { console.error(err); }
   };
@@ -259,6 +265,18 @@ const SavingTracker = ({ isDark }) => {
         </div>
 
       </div>
+      {savingsInfo.isOverspent && (
+        <div className="rounded-xl border border-red-500/40 bg-red-500/10 p-4 flex items-start gap-3">
+          <AlertTriangle className="text-red-400 mt-0.5 shrink-0" size={18} />
+          <div>
+            <p className="text-red-400 font-semibold text-sm">You're overspent by ₹{savingsInfo.deficit.toLocaleString()}</p>
+            <p className="text-red-300/70 text-xs mt-1">
+              Your expenses + saved goals exceed your income. Your existing contributions are safe,
+              but you can't add more until your income covers your spending.
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* ── OVERALL PROGRESS ─────────────────────────── */}
       {goals.length > 0 && (
